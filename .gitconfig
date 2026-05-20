@@ -1,0 +1,26 @@
+[user]
+	name = WuZhenhuan
+	email = wuzhenhuan545@gmail.com
+[init]
+	defaultBranch = master
+[core]
+	editor = emacs -nw
+	quotepath = false
+	multiThread = true
+[http]
+	worker = 8
+	postBuffer = 209715200
+[fetch]
+	parallel = 4
+[submodule]
+	fetchJobs = 4
+[http "https://github.com"]
+	workers = 8
+[http "https://gitlab.com"]
+	workers = 8
+[http "https://bitbucket.org"]
+	workers = 8
+[credential]
+	helper = store
+[commit]
+	template = /home/wuzhenhuan/.gitmessage

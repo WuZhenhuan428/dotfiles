@@ -1,0 +1,21 @@
+<type>(<scope>): <subject>
+# <BLANK LINE>
+
+<body>
+# <BLANK LINE>
+
+<footer>
+# 
+# format:
+#   - use lowercase at the beginning of a sentence
+#   - do not use a period at the end of a sentence
+#   - use HTML or markdown grammar when need
+#   - use active sentence patterns
+# type:
+#   - feat, fix, docs, style, refactor, perf
+#     test, chore, build, ci, revert
+# scope:
+#   which file / module you changed
+# footer:
+#   github issue number: #xxx
+#   or other serial number
