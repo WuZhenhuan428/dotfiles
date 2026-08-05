@@ -120,7 +120,7 @@ case "$XDG_SESSION_TYPE" in
     wayland)
         echo "Running in wayland."
         export XMODIFIERS=@im=fcitx
-        export QT_IMPUT_MODULE=fcitx
+        export QT_IM_MODULE=fcitx
         export LC_CTYPE="zh_CN.UTF-8"
         # then add software args here
         alias code="code --enable-platform=wayland --enable-wayland-ime --wayland-text-input-version=3"
@@ -161,10 +161,9 @@ export PATH=$PATH:/opt/sail/bin
 export PATH=$PATH:/opt/oss-cad-suite/bin
 export PATH=$PATH:/home/wuzhenhuan/.local/share/yabridge
 
-export STM32_PRG_PATH=/home/wuzhenhuan/STM32CubeProgrammer/bin
-
 export HISTIGNORE="ls:ll:l:la:clear:cls:kd:fastfetch"
 
 export NVM_DIR="$HOME/.nvm"
 [ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"  # This loads nvm
 [ -s "$NVM_DIR/bash_completion" ] && \. "$NVM_DIR/bash_completion"  # This loads nvm bash_completion
+

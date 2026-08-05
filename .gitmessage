@@ -6,16 +6,18 @@
 
 <footer>
 # 
-# format:
-#   - use lowercase at the beginning of a sentence
-#   - do not use a period at the end of a sentence
-#   - use HTML or markdown grammar when need
-#   - use active sentence patterns
 # type:
 #   - feat, fix, docs, style, refactor, perf
 #     test, chore, build, ci, revert
-# scope:
-#   which file / module you changed
-# footer:
-#   github issue number: #xxx
-#   or other serial number
+# scope (可选):
+#   - 修改的文件/模块
+# subject:
+#   - 概括性的标题
+# body 格式要求:
+#   - 句首字母使用小写
+#   - 句末不使用句号
+#   - 有必要时使用 Markdown 或 HTML 语法
+#   - 使用主动句式
+# footer (可选):
+#   - github issue number: #xxx
+#   - 或其他特定项目的唯一序列号
