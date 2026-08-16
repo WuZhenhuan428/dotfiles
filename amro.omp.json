@@ -40,7 +40,16 @@
           },
           "foreground": "#FFFFFF",
           "template": "({{ if .Error }}{{ .Error }}{{ else }}{{ if .Venv }}{{ .Venv }}{{ end }}{{ end }})"
-        }
+        },
+	{
+	  "type": "status",
+	  "style": "plain",
+	  "foreground": "#FFFFFF",
+	  "properties": {
+	    "always_enabled": false
+	  },
+	  "template": "[{{ .Code }}]"
+	}
       ],
       "type": "prompt"
     },
