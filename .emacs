@@ -1,7 +1,9 @@
 ;;; TODO
 ; "C-M-<up>" conflict
 
-;;; startup config without thirdparty packages
+;;; ==============================================================================
+;;; EMACS BUILT-IN CONFIGURATIONS
+;;; ==============================================================================
 (setq inhibit-startup-screen t)
 (electric-pair-mode t)
 (show-paren-mode t)
@@ -20,39 +22,31 @@
 (setq auto-save-default nil)
 (fset 'yes-or-no-p 'y-or-n-p)
 (setq confirm-kill-emacs #'y-or-n-p)
-
-;;; prog-mode -> relative line number
-(add-hook 'prog-mode-hook #'display-line-numbers-mode)
 (setq display-line-numbers-type 'relative)
-;; relative-jump
-(defun my-goto-line-relative (n)
-  (interactive "nMove lines: ")
-  (goto-char
-   (save-excursion
-     (forward-line n)
-     (point))))
-(global-set-key (kbd "C-c g") 'my-goto-line-relative)
-
-;;; custom file path
-(setq custom-file (expand-file-name "~/.emacs.d/custom.el"))
-(load custom-file 'noerror 'nomessage)
-
-;;; quick compile
-(global-set-key (kbd "<f5>") #'compile)
 (setq compilation-scroll-output t)
-
 ;;; enable use system clipboard
 (setq select-enable-clipboard t)
-
-;;; Set emacs-gui fonts
-(when (display-graphic-p)
-  (set-frame-font (font-spec :family "JetBrains Maple Mono" :size 23)))
-
-;;; ido
+;; ido
 (ido-mode 1)
 (ido-everywhere 1)
 
-;;; Set package source 
+;;; ==============================================================================
+;;; CONFIGURATIONS ABOUT LOCAL ENVIRONMENTS
+;;; ==============================================================================
+;; Set emacs-gui fonts
+(when (display-graphic-p)
+  (set-frame-font (font-spec :family "JetBrains Maple Mono" :size 23)))
+;; custom file path (emacs auto gen file)
+(setq custom-file (expand-file-name "~/.emacs.d/custom.el"))
+(load custom-file 'noerror 'nomessage)
+;; load local theme
+(add-to-list 'custom-theme-load-path "~/.emacs.local/themes")
+(load-theme 'paperdrake t)
+
+;;; ==============================================================================
+;;; PACKAGES
+;;; ==============================================================================
+;; package source
 (require 'package)
 (setq package-archives '(("gnu" . "https://mirrors.ustc.edu.cn/elpa/gnu/")
                          ("melpa" . "https://mirrors.ustc.edu.cn/elpa/melpa/")
@@ -61,7 +55,7 @@
 (unless (bound-and-true-p package--initialized)
   (package-initialize))
 
-;;; use-package global configuration
+;; use-package global configuration
 (eval-and-compile
   (setq use-package-always-ensure t
 	use-package-always-defer t
@@ -69,12 +63,12 @@
 	use-package-expand-minimally t
 	use-package-verbose t))
 
-;;; wrap use-package configurations
+;; wrap use-package configurations
 (unless (package-installed-p 'use-package)
   (package-refresh-contents)
   (package-install 'use-package))
 (require 'use-package)
-;; write config here
+;; add packages here
 (use-package dracula-theme
   :ensure t)
 (use-package restart-emacs
@@ -154,27 +148,75 @@
          ;; Insert a grouping comments around the current region.
          ("C-c d @" . doxymacs-insert-grouping-comments))
   )
+(use-package company
+  :hook (prog-mode . company-mode)
+  :bind (:map company-mode-map
+	     ("C-<tab>" . company-complete))
+  :config
+  (setq company-idle-delay 0.2)
+  (setq company-minimum-prefix-length 2))
+(use-package popwin
+  :ensure t)
+(popwin-mode 1)
 
+;;; ==============================================================================
+;;; CUSTOMIZE FUNCTIONS & KEY BINDINGS
+;;; ==============================================================================
 (put 'downcase-region 'disabled nil)
 (put 'upcase-region 'disabled nil)
-
-;;; custom keybind after packages
-;; resize splited window
+;; quick compile
+(global-set-key (kbd "<f5>") #'compile)
+;;; resize splited window
 (global-set-key (kbd "C-M-<down>") 'enlarge-window)
 (global-set-key (kbd "C-M-<up>") 'shrink-window)
 (global-set-key (kbd "C-M-<left>") 'enlarge-window-horizontally)
 (global-set-key (kbd "C-M-<right>") 'shrink-window-horizontally)
 
-;;; c++ format
+;;; window control
+(defun split-window-below-and-focus ()
+  "Split the window vertically and focus the new window."
+  (interactive)
+  (split-window-below)
+  (windmove-down))
+(defun split-window-right-and-focus ()
+  "Split the window vertically and focus the new window."
+  (interactive)
+  (split-window-right)
+  (windmove-right))
+;; override built-in function
+(global-set-key (kbd "C-x 2") 'split-window-below-and-focus)
+(global-set-key (kbd "C-x 3") 'split-window-right-and-focus)
+
+;; relative jump
+(defun my-goto-line-relative (n)
+  (interactive "nMove lines: ")
+  (goto-char
+   (save-excursion
+     (forward-line n)
+     (point))))
+(global-set-key (kbd "C-c g") 'my-goto-line-relative)
+
+;;; ==============================================================================
+;;; HOOKS: add hooks after initializing packages & functions (unless use locally)
+;;; ==============================================================================
+;; prog-mode -> relative line number
+(add-hook 'prog-mode-hook #'display-line-numbers-mode)
+
+;;; ======== SPECIFIED LANGUAGE CONFIGURATIONS ========
+;;; ==== c/c++ ====
 ;; tree sitter
 (setq major-mode-remap-alist
       '((c++-mode . c++-ts-mode)
 	(c-mode . c-ts-mode)))
 
-;; style
+;; traditional mode offset
 (setq c-default-style "linux")
 (setq c-basic-offset 4)
 (setq c++-basic-offset 4)
+
+;; tree-sitter mode offset
+(setq c-ts-mode-indent-style 'k&r)
+(setq c-ts-mode-indent-offset '4)
 
 ;; clang-format
 (defun my-cpp-format()
@@ -195,3 +237,10 @@
 (add-hook 'c++-ts-mode-hook #'doxymacs-mode)
 (add-hook 'c-ts-mode-hook #'doxymacs-mode)
 
+;;; ==============================================================================
+;;; LSP Configurations
+;;; ==============================================================================
+;;; Eglot configuratiosn
+(with-eval-after-load 'eglot
+  (add-to-list 'eglot-server-programs
+	       '((c-mode c-ts-mode c++-mode c++-ts-mode) . ("clice" "serve"))))
